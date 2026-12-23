@@ -1,0 +1,8 @@
+// À créer dans Power BI, dans une table « Mesures »
+Vues = COUNTROWS ( fait_vue )
+Lecteurs = DISTINCTCOUNT ( fait_vue[utilisateur_id] )
+Taux de lecteurs = DIVIDE ( [Lecteurs], COUNTROWS ( dim_utilisateur ) )
+Vues mois précédent = CALCULATE ( [Vues], DATEADD ( dim_date[date_jour], -1, MONTH ) )
+Évolution des vues = DIVIDE ( [Vues] - [Vues mois précédent], [Vues mois précédent] )
+Rapports jamais ouverts = COUNTROWS ( FILTER ( dim_rapport, ISBLANK ( [Vues] ) ) )
+Profondeur de lecture = AVERAGEX ( fait_vue, DIVIDE ( fait_vue[page_max], RELATED ( dim_rapport[nb_pages] ) ) )
